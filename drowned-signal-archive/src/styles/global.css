@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-abyss-950);
+    color: var(--color-fog);
+    font-family: var(--font-body);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber-muted-300);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .ui-legible { text-shadow: 0 1px 10px rgb(3 8 15 / 0.75), 0 0 2px rgb(3 8 15 / 0.5); }
+  .scene-vignette { background: var(--vignette); }
+  .scene-depth-tint { background: var(--depth-tint); }
+  .readout {
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--color-amber-muted-300);
+  }
+  .hotspot-ring {
+    border: 1px solid var(--color-monitor-glow);
+    box-shadow: 0 0 0 1px rgb(3 8 15 / 0.6);
+  }
+}
+
+@keyframes hotspot-pulse {
+  0%   { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.hotspot-pulse { animation: hotspot-pulse 2.8s var(--ease-tide) infinite; }
+@media (prefers-reduced-motion: reduce) { .hotspot-pulse { animation: none; opacity: 0.4; } }
+
+/* ── Scene transition ─────────────────────────────────────── */
+@keyframes overlay-close { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlay-open  { from { opacity: 1; } to { opacity: 0; } }
+
+/* ── Media ────────────────────────────────────────────────── */
+.media-focus { object-position: var(--focus, 50% 50%); }
+@media (max-aspect-ratio: 1/1) {
+  .media-focus { object-position: var(--focus-narrow, var(--focus, 50% 50%)); }
+}
+@keyframes media-drift {
+  from { transform: scale(1.03) translate3d(0, 0, 0); }
+  to   { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+}
+.media-drift { animation: media-drift 48s var(--ease-sink) infinite alternate; will-change: transform; }
+
+/* ── Text reveal ──────────────────────────────────────────── */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translate3d(0, 0.6rem, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal-title {
+  from { opacity: 0; transform: translate3d(0, 0.9rem, 0); filter: blur(4px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.reveal-up    { opacity: 0; animation: reveal-up 1400ms var(--ease-tide) var(--reveal-delay, 0ms) forwards; }
+.reveal-fade  { opacity: 0; animation: reveal-fade 1600ms var(--ease-tide) var(--reveal-delay, 0ms) forwards; }
+.reveal-line  { transform-origin: left center; transform: scaleX(0); animation: reveal-line 1400ms var(--ease-tide) var(--reveal-delay, 0ms) forwards; }
+.reveal-title { opacity: 0; animation: reveal-title 2800ms var(--ease-tide) var(--reveal-delay, 0ms) forwards; }
+
+/* Exit: identification fades out when entering */
+.is-leaving .leave-item { animation: none; opacity: 0; transform: translate3d(0, -0.4rem, 0); transition: opacity 900ms var(--ease-sink), transform 900ms var(--ease-sink); transition-delay: var(--leave-delay, 0ms); }
+
+/* Indicators */
+@keyframes status-blink { 0%, 100% { opacity: 1; } 55% { opacity: 0.25; } }
+.status-intermittent { animation: status-blink 2.6s steps(1, end) infinite; }
+
+@keyframes signal-ring { from { transform: scale(0.6); opacity: 0.7; } to { transform: scale(4.5); opacity: 0; } }
+.signal-ring { animation: signal-ring 1500ms var(--ease-tide) forwards; }
+
+@keyframes env-pulse { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.env-pulse { animation: env-pulse 1800ms var(--ease-tide) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .media-drift, .status-intermittent { animation: none; }
+  .reveal-up, .reveal-fade, .reveal-title { animation: reveal-fade 400ms linear var(--reveal-delay, 0ms) forwards; }
+  .reveal-line { animation: none; transform: scaleX(1); }
+  .signal-ring { animation: none; opacity: 0; }
+  .env-pulse { animation: none; opacity: 0; }
+  .is-leaving .leave-item { transform: none; transition-duration: 200ms; }
+}
+
+/* ── Spatial scenes ───────────────────────────────────────── */
+.spatial-scroll { scrollbar-width: none; overscroll-behavior: contain; }
+.spatial-scroll::-webkit-scrollbar { display: none; }
+
+@keyframes hs-breathe { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.45); opacity: 0; } }
+.hs-breathe { animation: hs-breathe 4.2s var(--ease-tide) infinite; }
+@keyframes hs-burst { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+.hs-burst { animation: hs-burst 700ms var(--ease-tide) forwards; }
+@keyframes lamp-flicker { 0%, 100% { opacity: 1; } 18% { opacity: 0.8; } 21% { opacity: 1; } 63% { opacity: 0.88; } 66% { opacity: 1; } }
+.lamp-flicker { animation: lamp-flicker 7s steps(1, end) infinite; }
+@keyframes glow-drift { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.6; } }
+.glow-drift { animation: glow-drift 5.5s ease-in-out infinite; }
+
+/* Inspection panel */
+@keyframes panel-in-right { from { opacity: 0; transform: translate3d(1.5rem, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes panel-in-up { from { opacity: 0; transform: translate3d(0, 2rem, 0); } to { opacity: 1; transform: none; } }
+.panel-in { animation: panel-in-up 420ms var(--ease-tide) both; }
+@media (min-width: 768px) { .panel-in { animation-name: panel-in-right; } }
+
+@keyframes sonar-sweep { to { transform: rotate(360deg); } }
+.sonar-sweep { animation: sonar-sweep 6s linear infinite; transform-origin: 50% 50%; }
+@keyframes sonar-blip { 0% { opacity: 0; r: 1.5; } 6% { opacity: 1; r: 2.2; } 40% { opacity: 0.35; r: 3.4; } 100% { opacity: 0; r: 4; } }
+.sonar-blip { animation: sonar-blip 11s ease-out infinite; }
+@keyframes carrier-pulse { 0%, 88%, 100% { opacity: 0.25; } 92% { opacity: 1; } }
+.carrier-pulse { animation: carrier-pulse 11s linear infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1.1s steps(1, end) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-breathe, .lamp-flicker, .glow-drift, .sonar-sweep, .carrier-pulse, .caret { animation: none; }
+  .hs-burst { animation: none; opacity: 0; }
+  .sonar-blip { animation: none; opacity: 0.9; }
+  .panel-in { animation: reveal-fade 200ms linear both; }
+}

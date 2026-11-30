@@ -1,0 +1,53 @@
+@theme {
+  /* Ocean palette */
+  --color-abyss-950: #03080f;
+  --color-abyss-900: #050d17;
+  --color-abyss-800: #0a1827;
+  --color-abyss-700: #10263a;
+  --color-marine-600: #2b4a63;
+  --color-marine-400: #5b7f99;
+  --color-marine-200: #9fb7c8;
+  --color-teal-oxide-700: #1d4a4b;
+  --color-teal-oxide-500: #3b7c78;
+  --color-teal-oxide-300: #7fb0a8;
+  --color-steel-700: #3a444c;
+  --color-steel-500: #6b767e;
+  --color-steel-300: #a3acb2;
+  --color-amber-muted-600: #8a5a1f;
+  --color-amber-muted-500: #b9822f;
+  --color-amber-muted-300: #e0b36a;
+  --color-monitor-glow: #f1c27a;
+  --color-fog: #d5dde2;
+
+  /* Typography */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Spacing scale (additions to Tailwind default) */
+  --spacing-gutter: clamp(1rem, 3vw, 2.5rem);
+
+  /* Motion */
+  --ease-tide: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-sink: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 360ms;
+  --duration-slow: 900ms;
+  --duration-scene: 1600ms;
+}
+
+:root {
+  --scene-transition-ms: 1600ms;
+  --vignette: radial-gradient(ellipse at 50% 45%, transparent 35%, rgb(3 8 15 / 0.6) 100%);
+  --depth-tint: linear-gradient(to bottom, rgb(5 13 23 / 0.12), rgb(3 8 15 / 0.2) 45%, rgb(3 8 15 / 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-scene: 250ms;
+    --scene-transition-ms: 250ms;
+  }
+}
